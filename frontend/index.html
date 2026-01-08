@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🤖 AI Website Summariser</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>🤖 AI Website Summariser</h1>
+    <p class="subtitle">Get instant AI-powered summaries of any website</p>
+  </div>
+  
+  <div class="input-group">
+    <input type="text" id="urlInput" placeholder="Enter website URL (e.g., https://example.com)" value="">
+    <button id="summarizeBtn">
+      <span class="btn-text">Summarize</span>
+    </button>
+  </div>
+  
+  <div id="loading" class="loading" style="display:none;">
+    <div class="spinner"></div>
+    <p>Analyzing website content...</p>
+  </div>
+  
+  <div id="summary" class="summary-box"></div>
+  
+  <div class="footer">
+    <p>Powered by Google Gemini AI</p>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
