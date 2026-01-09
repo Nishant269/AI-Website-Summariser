@@ -1,4 +1,3 @@
-// 1️⃣ Imports
 import express from "express";
 import axios from "axios";
 import cors from "cors";
@@ -8,22 +7,20 @@ import OpenAI from "openai";
 
 dotenv.config();
 
-// 2️⃣ Create Express app
 const app = express();
 app.use(cors());
 app.use(express.json());
 
-// 3️⃣ OpenAI Client
+// OpenAI Client
 const openai = new OpenAI({
-  apiKey: "process.env.OPENAI_API_KEY"
+  apiKey: process.env.OPENAI_API_KEY
 });
 
-// 4️⃣ Test route
 app.get("/", (req, res) => {
   res.send("AI Website Summariser Backend Running (OpenAI)");
 });
 
-// 5️⃣ Summarize endpoint
+// Summarize endpoint
 app.post("/summarize", async (req, res) => {
   const { url } = req.body;
   if (!url) return res.status(400).json({ error: "URL is required" });
@@ -77,8 +74,7 @@ app.post("/summarize", async (req, res) => {
   }
 });
 
-// 6️⃣ Start server
-const PORT = 5001;
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+// Start server
+app.listen(process.env.PORT, () => {
+  console.log(`Server running on port ${process.env.PORT}`);
 });
